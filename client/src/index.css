@@ -1,0 +1,355 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Class-based dark mode: "dark" class on <html> enables dark: variants */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================
+   1. THEME TOKENS
+   ============================================ */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-app: var(--app);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-brand-soft: var(--brand-soft);
+  --color-own: var(--own);
+  --color-own-2: var(--own-2);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-float: var(--float-shadow);
+}
+
+/* ============================================
+   2. LIGHT / DARK BASE (default palette: Emerald)
+   ============================================ */
+:root {
+  color-scheme: light;
+
+  --app: #eef2f7;
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+  --surface-2: #f3f6fa;
+  --line: #e3e8ef;
+  --ink: #0f172a;
+  --muted: #64748b;
+
+  --brand: #10b981;
+  --accent: #047857;
+  --brand-soft: #ecfdf5;
+  --own: #047857;
+  --own-2: #0f766e;
+
+  --card-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.12);
+  --float-shadow: 0 16px 40px -12px rgb(15 23 42 / 0.22);
+  --dot: rgb(148 163 184 / 0.2);
+  --grid: rgb(100 116 139 / 0.10);
+  --scroll: #cbd5e1;
+  --orb-opacity: 0.45;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --app: #050b16;
+  --canvas: #0b1324;
+  --surface: #111a2e;
+  --surface-2: #18223a;
+  --line: #243049;
+  --ink: #e7edf7;
+  --muted: #8b9ab3;
+
+  --brand: #10b981;
+  --accent: #34d399;
+  --brand-soft: rgb(16 185 129 / 0.14);
+  --own: #047857;
+  --own-2: #0f766e;
+
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --float-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.7);
+  --dot: rgb(148 163 184 / 0.07);
+  --grid: rgb(148 163 184 / 0.05);
+  --scroll: #334155;
+  --orb-opacity: 0.3;
+}
+
+/* ============================================
+   3. COLOR PALETTES (8 themes)
+   Light rules first, dark rules after.
+   ============================================ */
+
+/* Light */
+:root[data-palette="ocean"]  { --brand: #0ea5e9; --accent: #0369a1; --brand-soft: #f0f9ff; --own: #0369a1; --own-2: #1d4ed8; }
+:root[data-palette="violet"] { --brand: #8b5cf6; --accent: #6d28d9; --brand-soft: #f5f3ff; --own: #6d28d9; --own-2: #7c3aed; }
+:root[data-palette="sunset"] { --brand: #f97316; --accent: #c2410c; --brand-soft: #fff7ed; --own: #c2410c; --own-2: #e11d48; }
+:root[data-palette="rose"]   { --brand: #f43f5e; --accent: #be123c; --brand-soft: #fff1f2; --own: #be123c; --own-2: #db2777; }
+:root[data-palette="amber"]  { --brand: #f59e0b; --accent: #b45309; --brand-soft: #fffbeb; --own: #b45309; --own-2: #d97706; }
+:root[data-palette="teal"]   { --brand: #14b8a6; --accent: #0f766e; --brand-soft: #f0fdfa; --own: #0f766e; --own-2: #0e7490; }
+:root[data-palette="indigo"] { --brand: #6366f1; --accent: #4338ca; --brand-soft: #eef2ff; --own: #4338ca; --own-2: #4f46e5; }
+
+/* Dark */
+.dark[data-palette="ocean"]  { --brand: #0ea5e9; --accent: #38bdf8; --brand-soft: rgb(14 165 233 / 0.14);  --own: #0369a1; --own-2: #1d4ed8; }
+.dark[data-palette="violet"] { --brand: #8b5cf6; --accent: #a78bfa; --brand-soft: rgb(139 92 246 / 0.16); --own: #6d28d9; --own-2: #7c3aed; }
+.dark[data-palette="sunset"] { --brand: #f97316; --accent: #fb923c; --brand-soft: rgb(249 115 22 / 0.14);  --own: #c2410c; --own-2: #be123c; }
+.dark[data-palette="rose"]   { --brand: #f43f5e; --accent: #fb7185; --brand-soft: rgb(244 63 94 / 0.14);   --own: #be123c; --own-2: #9d174d; }
+.dark[data-palette="amber"]  { --brand: #f59e0b; --accent: #fbbf24; --brand-soft: rgb(245 158 11 / 0.14);  --own: #92400e; --own-2: #b45309; }
+.dark[data-palette="teal"]   { --brand: #14b8a6; --accent: #2dd4bf; --brand-soft: rgb(20 184 166 / 0.14);  --own: #0f766e; --own-2: #155e75; }
+.dark[data-palette="indigo"] { --brand: #6366f1; --accent: #818cf8; --brand-soft: rgb(99 102 241 / 0.16);  --own: #3730a3; --own-2: #4338ca; }
+
+/* ============================================
+   4. BASE
+   ============================================ */
+@layer base {
+  body {
+    @apply bg-app text-ink antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--accent);
+  }
+}
+
+/* ============================================
+   5. ANIMATED BACKGROUND (performance-friendly)
+   - Orbs are plain radial gradients (no CSS blur filter)
+   - Only transform is animated (GPU-composited)
+   - Grid is static (no animated mask or background-position)
+   ============================================ */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--app);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--orb-opacity);
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: orb-float 26s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 46rem;
+  height: 46rem;
+  top: -18rem;
+  left: -14rem;
+  background: radial-gradient(circle, var(--brand) 0%, transparent 70%);
+}
+
+.orb-2 {
+  width: 40rem;
+  height: 40rem;
+  bottom: -16rem;
+  right: -12rem;
+  background: radial-gradient(circle, var(--own-2) 0%, transparent 70%);
+  animation-duration: 32s;
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 28rem;
+  height: 28rem;
+  top: 40%;
+  left: 40%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: calc(var(--orb-opacity) * 0.5);
+  animation-name: orb-drift;
+  animation-duration: 38s;
+  animation-delay: -12s;
+}
+
+.orb-4 {
+  width: 24rem;
+  height: 24rem;
+  bottom: 6%;
+  left: 2%;
+  background: radial-gradient(circle, var(--brand) 0%, transparent 70%);
+  opacity: calc(var(--orb-opacity) * 0.55);
+  animation-name: orb-drift;
+  animation-duration: 30s;
+  animation-delay: -4s;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes orb-float {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(5vw, 6vh, 0) scale(1.06); }
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-8vw, -6vh, 0); }
+}
+
+/* ============================================
+   6. COMPONENT CLASSES
+   ============================================ */
+@layer components {
+  /* Dotted chat background */
+  .chat-canvas {
+    background-color: color-mix(in srgb, var(--canvas) 92%, transparent);
+    background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Header: solid enough to read, and above the messages so
+     popovers (palette picker) are never hidden behind them */
+  .glass-header {
+    @apply bg-surface/95 border-b border-line;
+    position: relative;
+    z-index: 20;
+  }
+
+  /* Gradient banner (sidebar room card) */
+  .room-banner {
+    background: linear-gradient(135deg, var(--own), var(--own-2));
+    box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.45);
+  }
+
+  /* Cards (join screen, empty state) */
+  .card {
+    @apply bg-surface border border-line rounded-2xl shadow-card;
+  }
+
+  /* Message bubbles */
+  .bubble {
+    @apply relative rounded-2xl px-3.5 py-2 border;
+    animation: bubble-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: bottom;
+  }
+
+  .bubble-own {
+    @apply text-white border-transparent rounded-br-md;
+    background: linear-gradient(135deg, var(--own), var(--own-2));
+    box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
+  }
+
+  .bubble-other {
+    @apply bg-surface text-ink border-line rounded-bl-md shadow-card;
+  }
+
+  /* Primary (Send / Join) button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition-colors duration-150 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+    background: linear-gradient(135deg, var(--own), var(--own-2));
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  /* Round icon button */
+  .btn-icon {
+    @apply w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-ink active:scale-90;
+  }
+
+  /* Typing dots */
+  .typing-dots {
+    @apply inline-flex items-center gap-0.5;
+  }
+
+  .typing-dots span {
+    @apply w-1 h-1 rounded-full bg-accent;
+    animation: typing-bounce 1.2s infinite ease-in-out;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* Image zoom on hover */
+  .media-zoom {
+    @apply overflow-hidden rounded-xl;
+  }
+
+  .media-zoom img {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  .media-zoom:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Slim scrollbar that follows the theme */
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll) transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scroll);
+    border-radius: 9999px;
+  }
+
+  /* Popover entrance */
+  .pop-in {
+    animation: pop-in 0.18s ease-out both;
+  }
+}
+
+/* ============================================
+   7. KEYFRAMES
+   ============================================ */
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ============================================
+   8. ACCESSIBILITY: reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the existing helper class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
