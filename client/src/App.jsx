@@ -24,7 +24,7 @@ const App = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative h-dvh w-full overflow-hidden">
       <AnimatedBackground />
       {userName === '' ? (
         <JoinScreen onJoin={setUsername} />
